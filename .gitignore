@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Playwright MCP session artifacts (screenshots, snapshots, logs)
+.playwright-mcp/
+
+# Local comparison / verification screenshots
+/orig-*.png
+/orig-*.jpeg
+/wp-*.png
+/wp-*.jpeg
+
+# Node (future-proofing; not currently used)
+node_modules/
+
+# WordPress runtime data lives in a Docker volume, not in the repo.
+# Only the theme source (wordpress/themes/torre-alpine) is tracked.
+wordpress/themes/torre-alpine/_seed/

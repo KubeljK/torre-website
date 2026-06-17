@@ -1,0 +1,16 @@
+/*
+Theme Name: Torre Alpine
+Theme URI: https://torre.si
+Author: Torre d.o.o.
+Author URI: https://torre.si
+Description: Custom WordPress theme for Torre d.o.o. — delo na višini. Video hero, project gallery with lightbox, services, and blog. Ported from the "Alpine Summit" design.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: torre-alpine
+*/
+
+/* Actual styles are enqueued from assets/css/main.css (see functions.php). */

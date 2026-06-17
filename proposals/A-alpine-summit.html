@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torre d.o.o. — Delo na višini</title>
+  <meta name="description" content="Torre d.o.o. — Strokovno delo na višini. Sanacije, čiščenje, montaža, arboristika.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Zilla+Slab:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       CSS CUSTOM PROPERTIES
+       ============================================= */
+    :root {
+      --primary: #1B3A5C;
+      --primary-dark: #0F2440;
+      --primary-darker: #091A30;
+      --secondary: #3D5A80;
+      --accent: #40C9B0;
+      --accent-dark: #2FA895;
+      --highlight: #F0F8FF;
+      --white: #FFFFFF;
+      --text-dark: #1B3A5C;
+      --text-light: #FFFFFF;
+      --text-muted: #8BA4BE;
+      --font-heading: 'Zilla Slab', Georgia, serif;
+      --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 2px 8px rgba(15, 36, 64, 0.08);
+      --shadow-md: 0 8px 30px rgba(15, 36, 64, 0.12);
+      --shadow-lg: 0 20px 60px rgba(15, 36, 64, 0.18);
+      --shadow-xl: 0 30px 80px rgba(15, 36, 64, 0.25);
+      --radius: 4px;
+    }
+
+    /* =============================================
+       RESET & BASE
+       ============================================= */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =============================================
+       TYPOGRAPHY
+       ============================================= */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h1 { font-size: clamp(2.8rem, 6vw, 5rem); }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      margin-bottom: 20px;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* =============================================
+       BUTTONS
+       ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      border: 2px solid transparent;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary-dark);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(64, 201, 176, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .btn-dark:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* =============================================
+       HEADER
+       ============================================= */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all 0.4s ease;
+    }
+
+    .header.scrolled {
+      background: rgba(15, 36, 64, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 12px 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .logo-text {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.05;
+    }
+
+    .logo-brand span {
+      font-weight: 400;
+      opacity: 0.7;
+      font-size: 0.85em;
+    }
+
+    .logo-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 10px 24px !important;
+      font-size: 0.85rem !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      min-width: 44px;
+      min-height: 44px;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* Mobile Nav Overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 48, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-nav a {
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .mobile-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* =============================================
+       HERO
+       ============================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0A1628;
+    }
+
+    /* Background video */
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.72) saturate(1.05);
+    }
+
+    /* Dark overlay for text legibility over the video */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 85% 60% at 50% 42%, rgba(6, 16, 32, 0.55) 0%, rgba(6, 16, 32, 0) 70%),
+        linear-gradient(
+          180deg,
+          rgba(9, 26, 48, 0.88) 0%,
+          rgba(10, 24, 46, 0.66) 38%,
+          rgba(10, 24, 46, 0.68) 60%,
+          rgba(7, 17, 32, 0.94) 100%
+        );
+    }
+
+    /* Hero video pause/play toggle */
+    .hero-video-toggle {
+      position: absolute;
+      bottom: 22px;
+      right: 22px;
+      z-index: 11;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(8, 18, 34, 0.45);
+      color: #fff;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-video-toggle:hover {
+      background: rgba(8, 18, 34, 0.8);
+      border-color: var(--accent);
+    }
+
+    .hero-video-toggle svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .hero-video-toggle .icon-play { display: none; }
+    .hero-video-toggle.is-paused .icon-play { display: block; }
+    .hero-video-toggle.is-paused .icon-pause { display: none; }
+
+    /* Respect reduced-motion: show the poster image, stop all motion */
+    @media (prefers-reduced-motion: reduce) {
+      .hero {
+        background: #0A1628 url('assets/hero/torre-hero-poster.jpg') center/cover no-repeat;
+      }
+      .hero-video,
+      .hero-video-toggle { display: none; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* (Removed: star-field, mountain layers, and atmospheric haze — superseded by the video hero) */
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: var(--white);
+      padding: 0 24px;
+      margin-top: -8vh;
+    }
+
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s 0.9s forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Ridge divider below hero */
+    .ridge-divider {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      line-height: 0;
+    }
+
+    .ridge-divider svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+
+    .scroll-indicator span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.6); }
+    }
+
+    /* =============================================
+       SECTION DIVIDERS
+       ============================================= */
+    .peak-divider {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      line-height: 0;
+      z-index: 2;
+    }
+
+    .peak-divider svg {
+      width: 100%;
+      display: block;
+    }
+
+    /* =============================================
+       SERVICES
+       ============================================= */
+    .services {
+      background: var(--highlight);
+      padding: 120px 0 160px;
+      position: relative;
+      z-index: 7;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .services-header .section-subtitle {
+      margin: 0 auto;
+      color: var(--secondary);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 44px 30px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                  box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 1px 4px rgba(15, 36, 64, 0.06), 0 4px 16px rgba(15, 36, 64, 0.04);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(64, 201, 176, 0.03), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(15, 36, 64, 0.06), 0 16px 48px rgba(15, 36, 64, 0.1);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover::after {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                  border-radius 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                  box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 4px 16px rgba(64, 201, 176, 0.25);
+    }
+
+    .service-card:hover .service-icon {
+      transform: translateY(-2px);
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(64, 201, 176, 0.35);
+    }
+
+    .service-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: var(--white);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .service-card:hover .service-icon svg {
+      transform: scale(1.05);
+    }
+
+    .service-card h3 {
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+      transition: color 0.4s ease;
+    }
+
+    .service-card:hover h3 {
+      color: var(--primary-dark);
+    }
+
+    .service-card p {
+      color: var(--secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       CTA BANNER
+       ============================================= */
+    .cta-banner {
+      position: relative;
+      z-index: 6;
+      padding: 100px 0 160px;
+      background: var(--primary-dark);
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(64, 201, 176, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Subtle angular decoration */
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 0 300px 300px;
+      border-color: transparent transparent rgba(255, 255, 255, 0.02) transparent;
+      pointer-events: none;
+    }
+
+    .cta-banner .container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      color: var(--white);
+      margin-bottom: 16px;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.1rem;
+      max-width: 550px;
+      margin: 0 auto 36px;
+    }
+
+    /* =============================================
+       ABOUT / STATS
+       ============================================= */
+    .about {
+      position: relative;
+      z-index: 5;
+      padding: 120px 0 160px;
+      background: var(--highlight);
+      color: var(--primary-dark);
+      overflow: visible;
+    }
+
+    /* Topographic line pattern */
+    .topo-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      pointer-events: none;
+      background-image:
+        repeating-radial-gradient(
+          ellipse at 30% 50%,
+          transparent 0,
+          transparent 40px,
+          rgba(15, 36, 64, 0.5) 40px,
+          rgba(15, 36, 64, 0.5) 41px,
+          transparent 41px,
+          transparent 80px
+        ),
+        repeating-radial-gradient(
+          ellipse at 70% 40%,
+          transparent 0,
+          transparent 50px,
+          rgba(15, 36, 64, 0.5) 50px,
+          rgba(15, 36, 64, 0.5) 51px,
+          transparent 51px,
+          transparent 100px
+        ),
+        repeating-radial-gradient(
+          ellipse at 50% 80%,
+          transparent 0,
+          transparent 30px,
+          rgba(15, 36, 64, 0.5) 30px,
+          rgba(15, 36, 64, 0.5) 31px,
+          transparent 31px,
+          transparent 60px
+        );
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-content .section-subtitle {
+      color: var(--secondary);
+      margin-bottom: 32px;
+    }
+
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .about-feature-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .about-feature-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .about-feature p {
+      color: var(--secondary);
+      font-size: 0.95rem;
+    }
+
+    .about-feature strong {
+      color: var(--primary-dark);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid rgba(27, 58, 92, 0.1);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(15, 36, 64, 0.06);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .stat-card:hover {
+      background: var(--white);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(15, 36, 64, 0.1);
+    }
+
+    .stat-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .stat-number {
+      font-family: var(--font-mono);
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--secondary);
+      letter-spacing: 0.5px;
+    }
+
+    /* =============================================
+       GALLERY
+       ============================================= */
+    .gallery {
+      background: var(--primary-dark);
+      padding: 120px 0 160px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .gallery-header h2 {
+      color: var(--white);
+    }
+
+    .gallery-header .section-subtitle {
+      color: var(--text-muted);
+      margin: 0 auto;
+    }
+
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 12px 24px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                  opacity 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    /* All gallery items share the uniform 4/3 ratio set on .gallery-item */
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(64, 201, 176, 0.0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: rgba(64, 201, 176, 0.2);
+    }
+
+    .gallery-overlay-content {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all var(--transition);
+      text-align: center;
+      color: var(--white);
+    }
+
+    .gallery-item:hover .gallery-overlay-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-overlay-content p {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       BLOG
+       ============================================= */
+    .blog {
+      background: var(--highlight);
+      padding: 120px 0 160px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .blog-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .blog-header .section-subtitle {
+      color: var(--secondary);
+      margin: 0 auto;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    .blog-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1),
+                  box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+    }
+
+    .blog-card::before {
+      display: none;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(15, 36, 64, 0.06), 0 16px 48px rgba(15, 36, 64, 0.1);
+    }
+
+    .blog-card:hover::before {
+      height: 6px;
+    }
+
+    .blog-card-image {
+      width: 100%;
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .blog-card:hover .blog-card-image img {
+      transform: scale(1.05);
+    }
+
+    .blog-card-body {
+      padding: 28px 28px 32px;
+    }
+
+    .blog-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .blog-card-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(64, 201, 176, 0.12);
+      color: var(--accent-dark);
+      border-radius: var(--radius);
+      font-weight: 500;
+    }
+
+    .blog-card-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .blog-card-body h3 {
+      font-size: 1.15rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.4;
+      transition: color var(--transition);
+    }
+
+    .blog-card:hover .blog-card-body h3 {
+      color: var(--accent-dark);
+    }
+
+    .blog-card-body p {
+      font-size: 0.92rem;
+      color: var(--secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .blog-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--accent-dark);
+      transition: gap var(--transition);
+    }
+
+    .blog-card:hover .blog-card-link {
+      gap: 10px;
+    }
+
+    .blog-card-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .blog-cta {
+      text-align: center;
+    }
+
+    /* =============================================
+       CONTACT
+       ============================================= */
+    .contact {
+      background: var(--primary-darker);
+      padding: 120px 0 160px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .contact-header h2 {
+      color: var(--white);
+    }
+
+    .contact-header .section-subtitle {
+      color: var(--text-muted);
+      margin: 0 auto;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+    }
+
+    .contact-form-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      border: 2px solid #E2EBF3;
+      border-radius: var(--radius);
+      background: var(--highlight);
+      color: var(--text-dark);
+      transition: all var(--transition);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: var(--white);
+      box-shadow: 0 0 0 4px rgba(64, 201, 176, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #A0B4C8;
+    }
+
+    .contact-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-top: 12px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-info-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(64, 201, 176, 0.1);
+      border: 1px solid rgba(64, 201, 176, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-info-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-info-text h4 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .contact-info-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .contact-info-text a {
+      color: var(--accent);
+      display: inline-block;
+      padding: 4px 0;
+      transition: color var(--transition);
+    }
+
+    .contact-info-text a:hover {
+      color: var(--white);
+    }
+
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    .footer {
+      background: #060E1A;
+      padding: 72px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 16px;
+      max-width: 280px;
+      line-height: 1.7;
+    }
+
+    .footer h4 {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .footer-links a {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 8px 0;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .footer-contact-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .footer-contact-item span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-legal-id {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-bottom-links a {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.6);
+      display: inline-block;
+      padding: 6px 0;
+      transition: color var(--transition);
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--accent);
+    }
+
+    /* =============================================
+       SCROLL REVEAL ANIMATIONS
+       ============================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Counter animation */
+    .stat-number[data-target] {
+      transition: none;
+    }
+
+    /* =============================================
+       RESPONSIVE
+       ============================================= */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+      }
+
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .mobile-nav {
+        display: flex;
+      }
+
+      .hero-title {
+        font-size: clamp(2.4rem, 8vw, 3.8rem);
+      }
+
+      .services {
+        padding: 80px 0;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .gallery-item:nth-child(n) {
+        aspect-ratio: 4/3;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form-card {
+        padding: 32px 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .cta-banner {
+        padding: 80px 0 80px;
+      }
+
+      .about {
+        padding: 80px 0;
+      }
+
+      .gallery {
+        padding: 80px 0;
+      }
+
+      .blog {
+        padding: 80px 0;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .contact {
+        padding: 80px 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-filters {
+        gap: 8px;
+      }
+
+      .filter-btn {
+        padding: 11px 18px;
+        font-size: 0.8rem;
+      }
+    }
+    /* ─── Gallery lightbox ─────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(6, 14, 26, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 24px;
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox__figure {
+      margin: 0;
+      max-width: min(1100px, 92vw);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox__img {
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox__caption {
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .lightbox__close,
+    .lightbox__nav {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox__close:hover,
+    .lightbox__nav:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--accent);
+    }
+
+    .lightbox__close {
+      top: 20px;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .lightbox__nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .lightbox__prev { left: 20px; }
+    .lightbox__next { right: 20px; }
+    .lightbox__counter {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.6);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 600px) {
+      .lightbox__nav { width: 44px; height: 44px; font-size: 26px; }
+      .lightbox__prev { left: 8px; }
+      .lightbox__next { right: 8px; }
+      .lightbox__close { width: 44px; height: 44px; top: 12px; right: 12px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================
+       HEADER
+       ============================================ -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="#hero" class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="20,2 38,38 2,38" fill="none" stroke="#40C9B0" stroke-width="2.5"/>
+          <polygon points="20,12 30,32 10,32" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <line x1="20" y1="2" x2="20" y2="12" stroke="#40C9B0" stroke-width="1.5"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-brand">Torre <span>d.o.o.</span></span>
+          <small class="logo-tagline">Dela na višini</small>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#storitve">Storitve</a>
+        <a href="#o-nas">O nas</a>
+        <a href="#projekti">Projekti</a>
+        <a href="#blog">Blog</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="#kontakt" class="btn btn-primary nav-cta">Kontakt</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Meni">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#storitve" class="mobile-nav-link">Storitve</a>
+    <a href="#o-nas" class="mobile-nav-link">O nas</a>
+    <a href="#projekti" class="mobile-nav-link">Projekti</a>
+    <a href="#blog" class="mobile-nav-link">Blog</a>
+    <a href="#kontakt" class="mobile-nav-link">Kontakt</a>
+    <a href="#kontakt" class="btn btn-primary" style="margin-top: 16px;">Kontakt</a>
+  </div>
+
+  <!-- ============================================
+       HERO
+       ============================================ -->
+  <section class="hero" id="hero">
+    <!-- Background video -->
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata"
+           poster="assets/hero/torre-hero-poster.jpg">
+      <source src="assets/hero/torre-hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <button class="hero-video-toggle" id="heroVideoToggle" type="button" aria-label="Zaustavi video">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <div class="hero-label">Torre d.o.o. &mdash; Specialisti za višinska dela</div>
+      <h1 class="hero-title">Delo na višini<em>.</em></h1>
+      <p class="hero-subtitle">Varno. Zanesljivo. Strokovno.</p>
+      <div class="hero-buttons">
+        <a href="#kontakt" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Kontakt
+        </a>
+        <a href="#storitve" class="btn btn-outline">
+          Naše storitve
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <span>Odkrijte več</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <!-- Clean divider into Services -->
+    <div class="ridge-divider">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 L0,44 C360,14 1080,14 1440,44 L1440,80 Z" fill="#F0F8FF"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SERVICES
+       ============================================ -->
+  <section class="services" id="storitve">
+    <div class="container">
+      <div class="services-header reveal">
+        <span class="section-label">Naše storitve</span>
+        <h2 class="section-title">Kaj ponujamo</h2>
+        <p class="section-subtitle">Celovite rešitve za delo na višini z najsodobnejšo opremo in usposobljeno ekipo strokovnjakov.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Sanacije -->
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="14" height="6" rx="1"/><path d="M17 6h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8"/><path d="M10 11v3a1 1 0 0 1-1 1H8a1 1 0 0 0-1 1v5"/></svg>
+          </div>
+          <h3>Sanacije</h3>
+          <p>Sanacija in obnova fasad, streh, dimnikov ter betonskih površin na težko dostopnih mestih z dostopom po vrvi.</p>
+        </div>
+
+        <!-- Čiščenje -->
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Čiščenje</h3>
+          <p>Profesionalno čiščenje oken, steklenih fasad in žlebov na višini za poslovne in stanovanjske objekte.</p>
+        </div>
+
+        <!-- Montaža (brez fotovoltaike) -->
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Montaža</h3>
+          <p>Montaža in vzdrževanje opreme, konstrukcij ter elementov na višini in na težko dostopnih lokacijah.</p>
+        </div>
+
+        <!-- Arboristika -->
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L6 11h3l-4 6h6v5h2v-5h6l-4-6h3z"/></svg>
+          </div>
+          <h3>Arboristika</h3>
+          <p>Strokovna nega in vzdrževanje dreves, obrezovanje, odstranjevanje nevarnih dreves ter celostna arboristična oskrba.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Peak Divider: Services → CTA -->
+    <div class="peak-divider" style="bottom:-20px">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 L0,44 C360,16 1080,16 1440,44 L1440,80 Z" fill="#0F2440"/>
+
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CTA BANNER
+       ============================================ -->
+  <section class="cta-banner">
+    <div class="container reveal">
+      <span class="section-label" style="color: var(--accent);">Zakaj mi?</span>
+      <h2>Zaupajte strokovnjakom<br>za delo na višini</h2>
+      <p>S certificirano opremo in dolgoletnimi izkušnjami zagotavljamo varno ter učinkovito izvedbo vseh del na višini.</p>
+      <a href="#kontakt" class="btn btn-primary">
+        Pošljite povpraševanje
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <!-- Peak Divider: CTA → About -->
+    <div class="peak-divider" style="bottom:-20px">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 L0,44 C360,16 1080,16 1440,44 L1440,80 Z" fill="#F0F8FF"/>
+
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       ABOUT / STATS
+       ============================================ -->
+  <section class="about" id="o-nas">
+    <div class="topo-pattern"></div>
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-content reveal">
+          <span class="section-label">O podjetju</span>
+          <h2 class="section-title">O nas</h2>
+          <p class="section-subtitle">Torre d.o.o. je slovensko podjetje, specializirano za strokovno delo na višini. Z ekipo z več kot 15 leti izkušenj zagotavljamo varno, zanesljivo in učinkovito izvedbo najzahtevnejših projektov.</p>
+
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <p><strong>Certificirana oprema</strong> &mdash; Delamo izključno s certificirano opremo in v skladu z najstrožjimi varnostnimi standardi.</p>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <p><strong>Strokovna ekipa</strong> &mdash; Naši delavci so usposobljeni za delo na višini in redno izpopolnjujejo svoja znanja.</p>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <p><strong>Popolna varnost</strong> &mdash; Varnost je na prvem mestu pri vsakem projektu, ne glede na zahtevnost ali lokacijo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid reveal">
+          <div class="stat-card">
+            <div class="stat-number" data-target="15">0</div>
+            <div class="stat-label">Let izkušenj ekipe</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="500">0</div>
+            <div class="stat-label">Zaključenih projektov</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="100">0</div>
+            <div class="stat-label">Varnost (%)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-target="24">0</div>
+            <div class="stat-label">Urni odzivni čas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Peak Divider: About → Gallery -->
+    <div class="peak-divider" style="bottom:-20px">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 L0,44 C360,16 1080,16 1440,44 L1440,80 Z" fill="#0F2440"/>
+
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       GALLERY
+       ============================================ -->
+  <section class="gallery" id="projekti">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <span class="section-label">Portfolio</span>
+        <h2 class="section-title">Naši projekti</h2>
+        <p class="section-subtitle">Oglejte si izbor naših uspešno izvedenih projektov po vsej Sloveniji.</p>
+      </div>
+
+      <div class="gallery-filters reveal">
+        <button class="filter-btn active" data-filter="vse">Vse</button>
+        <button class="filter-btn" data-filter="sanacije">Sanacije</button>
+        <button class="filter-btn" data-filter="ciscenje">Čiščenje</button>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item reveal reveal-delay-1" data-category="sanacije">
+          <img src="assets/gallery/1.jpg" alt="Sanacija skalne brežine — dostop po vrvi" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-content">
+              <p>Sanacija skalne brežine</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-2" data-category="sanacije">
+          <img src="assets/gallery/2.jpg" alt="Sanacija fasade — delo na višini z dostopom po vrvi" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-content">
+              <p>Sanacija fasade</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-3" data-category="ciscenje">
+          <img src="assets/gallery/3.jpg" alt="Čiščenje steklene fasade poslovne stavbe" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-content">
+              <p>Čiščenje steklene fasade</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-item reveal reveal-delay-4" data-category="ciscenje">
+          <img src="assets/gallery/4.jpg" alt="Čiščenje oken na višini — pogled z višine" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-content">
+              <p>Čiščenje oken na višini</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Peak Divider: Gallery → Blog -->
+    <div class="peak-divider" style="bottom:-20px">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 L0,44 C360,16 1080,16 1440,44 L1440,80 Z" fill="#F0F8FF"/>
+
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       BLOG
+       ============================================ -->
+  <section class="blog" id="blog">
+    <div class="container">
+      <div class="blog-header reveal">
+        <span class="section-label">Blog</span>
+        <h2 class="section-title">Zadnje novice</h2>
+        <p class="section-subtitle">Nasveti, novosti in zanimivosti iz sveta dela na višini.</p>
+      </div>
+
+      <div class="blog-grid">
+        <div class="blog-card reveal reveal-delay-1">
+          <div class="blog-card-image">
+            <img src="https://images.unsplash.com/photo-1646065506613-48e3d1c48fc3?w=800&h=500&fit=crop&q=80" alt="Obrezovanje dreves pozimi" loading="lazy">
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class="blog-card-tag">Arboristika</span>
+              <span class="blog-card-date">15. jan. 2025</span>
+            </div>
+            <h3>Kako pravilno obrezovati drevesa pozimi?</h3>
+            <p>Zimska rez dreves je ključna za zdravo rast v prihodnjih sezonah. Pravilna tehnika obrezovanja zmanjša tveganje okužb in spodbuja enakomerno krošnjo ter boljši pridelek.</p>
+            <a href="#" class="blog-card-link">
+              Preberi več
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="blog-card reveal reveal-delay-2">
+          <div class="blog-card-image">
+            <img src="assets/gallery/2.jpg" alt="Sanacija fasade z dostopom po vrvi" loading="lazy">
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class="blog-card-tag">Sanacije</span>
+              <span class="blog-card-date">3. feb. 2025</span>
+            </div>
+            <h3>Sanacija fasad z dostopom po vrvi</h3>
+            <p>Sanacija fasad, dimnikov in betonskih površin na težko dostopnih mestih zahteva izkušeno ekipo in certificirano opremo. Predstavljamo postopek varne izvedbe brez gradbenih odrov.</p>
+            <a href="#" class="blog-card-link">
+              Preberi več
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="blog-card reveal reveal-delay-3">
+          <div class="blog-card-image">
+            <img src="https://images.unsplash.com/photo-1653280679689-078c04c417a1?w=800&h=500&fit=crop&q=80" alt="Varnost pri delu na višini — delavec na fasadi" loading="lazy">
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span class="blog-card-tag">Varnost</span>
+              <span class="blog-card-date">20. feb. 2025</span>
+            </div>
+            <h3>Varnost pri delu na višini: 5 ključnih pravil</h3>
+            <p>Delo na višini je eden najnevarnejših delovnih postopkov. Spoznajte pet temeljnih pravil, ki jih naši strokovnjaki upoštevajo za zagotavljanje najvišje stopnje varnosti na terenu.</p>
+            <a href="#" class="blog-card-link">
+              Preberi več
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-cta reveal">
+        <a href="#" class="btn btn-dark">
+          Vse objave
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Peak Divider: Blog → Contact -->
+    <div class="peak-divider" style="bottom:-20px">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,80 L0,44 C360,16 1080,16 1440,44 L1440,80 Z" fill="#091A30"/>
+
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CONTACT
+       ============================================ -->
+  <section class="contact" id="kontakt">
+    <div class="container">
+      <div class="contact-header reveal">
+        <span class="section-label">Pišite nam</span>
+        <h2 class="section-title">Kontakt</h2>
+        <p class="section-subtitle">Potrebujete storitev ali imate vprašanje? Pišite nam in odgovorili vam bomo v najkrajšem možnem času.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="contact-form-card reveal">
+          <form id="contactForm" onsubmit="return handleSubmit(event)">
+            <div class="form-group">
+              <label for="name">Ime in priimek</label>
+              <input type="text" id="name" name="name" placeholder="Vaše ime" required>
+            </div>
+            <div class="form-group">
+              <label for="email">E-pošta</label>
+              <input type="email" id="email" name="email" placeholder="vas@email.si" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon</label>
+              <input type="tel" id="phone" name="phone" placeholder="+386 XX XXX XXX">
+            </div>
+            <div class="form-group">
+              <label for="message">Sporočilo</label>
+              <textarea id="message" name="message" placeholder="Opišite vaš projekt ali vprašanje..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              Pošlji povpraševanje
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="contact-sidebar reveal reveal-delay-2">
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h4>Telefon</h4>
+              <p><a href="tel:+38640797486">+386 40 797 486</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h4>E-pošta</h4>
+              <p><a href="mailto:info@torre.si">info@torre.si</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contact-info-text">
+              <h4>Naslov</h4>
+              <p>Martinčeva ulica 13<br>1000 Ljubljana, Slovenija</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Peak Divider: Contact → Footer -->
+    <div class="peak-divider" style="bottom:-20px">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 L0,33 C360,12 1080,12 1440,33 L1440,60 Z" fill="#060E1A"/>
+
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:36px;height:36px;">
+              <polygon points="20,2 38,38 2,38" fill="none" stroke="#40C9B0" stroke-width="2.5"/>
+              <polygon points="20,12 30,32 10,32" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+              <line x1="20" y1="2" x2="20" y2="12" stroke="#40C9B0" stroke-width="1.5"/>
+            </svg>
+            <div class="logo-text"><span class="logo-brand">Torre <span>d.o.o.</span></span></div>
+          </a>
+          <p>Strokovno delo na višini z garancijo varnosti. Sanacije, čiščenje, montaža in arboristika po vsej Sloveniji.</p>
+        </div>
+
+        <div>
+          <h4>Storitve</h4>
+          <div class="footer-links">
+            <a href="#storitve">Sanacije</a>
+            <a href="#storitve">Čiščenje</a>
+            <a href="#storitve">Montaža</a>
+            <a href="#storitve">Arboristika</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Podjetje</h4>
+          <div class="footer-links">
+            <a href="#o-nas">O nas</a>
+            <a href="#projekti">Projekti</a>
+            <a href="#kontakt">Kontakt</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Kontakt</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+386 40 797 486</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>info@torre.si</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Martinčeva ulica 13, 1000 Ljubljana</span>
+          </div>
+          <p class="footer-legal-id">Matična št.: 9389806000<br>ID za DDV: SI91023521</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Torre d.o.o. Vse pravice pridržane.</p>
+        <div class="footer-bottom-links">
+          <a href="politika-zasebnosti.html">Politika zasebnosti</a>
+          <a href="pogoji-uporabe.html">Pogoji uporabe</a>
+          <a href="piskotki.html">Piškotki</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Gallery lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galerija projektov">
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="Zapri">&times;</button>
+    <button class="lightbox__nav lightbox__prev" id="lbPrev" type="button" aria-label="Prejšnja slika">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lbImg" src="" alt="">
+      <figcaption class="lightbox__caption" id="lbCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__next" id="lbNext" type="button" aria-label="Naslednja slika">&#8250;</button>
+    <div class="lightbox__counter" id="lbCounter"></div>
+  </div>
+
+  <!-- ============================================
+       JAVASCRIPT
+       ============================================ -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ─── Sticky Header ───────────────────────────
+      const header = document.getElementById('header');
+      let lastScroll = 0;
+
+      function handleScroll() {
+        const scrollY = window.scrollY;
+        if (scrollY > 80) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+        lastScroll = scrollY;
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+
+      // ─── Mobile Menu ─────────────────────────────
+      const hamburger = document.getElementById('hamburger');
+      const mobileNav = document.getElementById('mobileNav');
+      const mobileLinks = mobileNav.querySelectorAll('a');
+
+      hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        mobileNav.classList.toggle('open');
+        document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+      });
+
+      mobileLinks.forEach(function(link) {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          mobileNav.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+
+      // ─── Smooth Scroll ───────────────────────────
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const target = document.querySelector(targetId);
+          if (target) {
+            const headerHeight = header.offsetHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // ─── Scroll Reveal ───────────────────────────
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserverOptions = {
+        root: null,
+        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.1
+      };
+
+      const revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, revealObserverOptions);
+
+      revealElements.forEach(function(el) {
+        revealObserver.observe(el);
+      });
+
+      // ─── Counter Animation ───────────────────────
+      const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+      let countersAnimated = false;
+
+      const counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !countersAnimated) {
+            countersAnimated = true;
+            animateCounters();
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      if (statNumbers.length > 0) {
+        counterObserver.observe(statNumbers[0].closest('.stats-grid'));
+      }
+
+      function animateCounters() {
+        statNumbers.forEach(function(counter) {
+          const target = parseInt(counter.getAttribute('data-target'));
+          const duration = 2000;
+          const startTime = performance.now();
+
+          function updateCounter(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const easeProgress = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(easeProgress * target);
+
+            // Format the display
+            if (target >= 100) {
+              counter.textContent = current + (target === 100 ? '%' : '+');
+            } else {
+              counter.textContent = current + '+';
+            }
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              if (target === 100) {
+                counter.textContent = '100%';
+              } else if (target === 24) {
+                counter.textContent = '24h';
+              } else {
+                counter.textContent = target + '+';
+              }
+            }
+          }
+
+          requestAnimationFrame(updateCounter);
+        });
+      }
+
+      // ─── Gallery Filters ─────────────────────────
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const galleryItems = document.querySelectorAll('.gallery-item');
+
+      filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          filterBtns.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          var filter = btn.getAttribute('data-filter');
+
+          galleryItems.forEach(function(item, i) {
+            var match = filter === 'vse' || item.getAttribute('data-category') === filter;
+            if (match) {
+              item.style.display = '';
+              requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                  item.style.opacity = '1';
+                  item.style.transform = 'scale(1)';
+                  item.style.pointerEvents = 'auto';
+                });
+              });
+            } else {
+              item.style.opacity = '0';
+              item.style.transform = 'scale(0.95)';
+              item.style.pointerEvents = 'none';
+              setTimeout(function() {
+                if (item.style.opacity === '0') {
+                  item.style.display = 'none';
+                }
+              }, 400);
+            }
+          });
+        });
+      });
+
+      // ─── Contact Form Handler ────────────────────
+      window.handleSubmit = function(e) {
+        e.preventDefault();
+        const form = document.getElementById('contactForm');
+        const btn = form.querySelector('button[type="submit"]');
+        const originalHTML = btn.innerHTML;
+
+        btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;">Poslano <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
+        btn.style.background = '#2FA895';
+        btn.style.borderColor = '#2FA895';
+        btn.disabled = true;
+
+        setTimeout(function() {
+          btn.innerHTML = originalHTML;
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.disabled = false;
+          form.reset();
+        }, 3000);
+
+        return false;
+      };
+
+      // ─── Hero video pause/play toggle ────────────
+      const heroVideo = document.querySelector('.hero-video');
+      const heroToggle = document.getElementById('heroVideoToggle');
+      if (heroVideo && heroToggle) {
+        heroToggle.addEventListener('click', function () {
+          if (heroVideo.paused) {
+            heroVideo.play();
+            heroToggle.classList.remove('is-paused');
+            heroToggle.setAttribute('aria-label', 'Zaustavi video');
+          } else {
+            heroVideo.pause();
+            heroToggle.classList.add('is-paused');
+            heroToggle.setAttribute('aria-label', 'Predvajaj video');
+          }
+        });
+      }
+
+      // ─── Gallery lightbox ────────────────────────
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox) {
+        const lbImg = document.getElementById('lbImg');
+        const lbCaption = document.getElementById('lbCaption');
+        const lbCounter = document.getElementById('lbCounter');
+        const allItems = Array.prototype.slice.call(galleryItems);
+        let lbList = [];
+        let lbIndex = 0;
+
+        function lbRender() {
+          const item = lbList[lbIndex];
+          if (!item) return;
+          const img = item.querySelector('img');
+          const cap = item.querySelector('.gallery-overlay-content p');
+          lbImg.setAttribute('src', img.getAttribute('src'));
+          lbImg.setAttribute('alt', img.getAttribute('alt') || '');
+          lbCaption.textContent = cap ? cap.textContent : '';
+          lbCounter.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+        }
+
+        function lbOpen(item) {
+          // Navigate only within currently-visible (filtered) items
+          lbList = allItems.filter(function (el) { return el.style.display !== 'none'; });
+          lbIndex = lbList.indexOf(item);
+          if (lbIndex < 0) { lbList = allItems; lbIndex = allItems.indexOf(item); }
+          lbRender();
+          lightbox.classList.add('is-open');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function lbClose() {
+          lightbox.classList.remove('is-open');
+          lightbox.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        function lbStep(dir) {
+          if (!lbList.length) return;
+          lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+          lbRender();
+        }
+
+        allItems.forEach(function (item) {
+          item.addEventListener('click', function () { lbOpen(item); });
+        });
+        document.getElementById('lbClose').addEventListener('click', lbClose);
+        document.getElementById('lbPrev').addEventListener('click', function () { lbStep(-1); });
+        document.getElementById('lbNext').addEventListener('click', function () { lbStep(1); });
+        lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lbClose(); });
+        document.addEventListener('keydown', function (e) {
+          if (!lightbox.classList.contains('is-open')) return;
+          if (e.key === 'Escape') lbClose();
+          else if (e.key === 'ArrowLeft') lbStep(-1);
+          else if (e.key === 'ArrowRight') lbStep(1);
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>

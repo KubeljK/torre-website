@@ -1734,3 +1734,16 @@
     .notfound h1 { font-size: 5rem; color: var(--primary-dark); line-height: 1; margin-bottom: 10px; }
     @media (max-width: 900px) { .archive-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) { .archive-grid { grid-template-columns: 1fr; } }
+
+    /* =============================================
+       WP admin bar offset + overscroll background
+       ============================================= */
+    /* Dark root background so the elastic overscroll at the top/bottom
+       shows the hero's navy instead of white. */
+    html { background-color: #0A1628; }
+
+    /* Push the fixed site header below the WordPress admin bar (logged-in users only). */
+    .admin-bar .header { top: 32px; }
+    @media screen and (max-width: 782px) {
+      .admin-bar .header { top: 46px; }
+    }

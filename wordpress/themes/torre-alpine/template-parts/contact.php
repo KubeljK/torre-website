@@ -45,6 +45,18 @@ $msg     = isset( $_GET['torre_msg'] ) ? sanitize_key( $_GET['torre_msg'] ) : ''
 						<label for="message"><?php esc_html_e( 'Sporočilo', 'torre-alpine' ); ?></label>
 						<textarea id="message" name="message" placeholder="<?php esc_attr_e( 'Opišite vaš projekt ali vprašanje...', 'torre-alpine' ); ?>" required></textarea>
 					</div>
+					<div class="form-group form-consent">
+						<label class="consent-label" for="consent">
+							<input type="checkbox" id="consent" name="consent" value="1" required>
+							<span><?php
+								printf(
+									/* translators: %s: link to the privacy policy page */
+									esc_html__( 'Strinjam se z obdelavo osebnih podatkov v skladu s %s.', 'torre-alpine' ),
+									'<a href="' . esc_url( torre_page_url( 'politika-zasebnosti' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Politiko zasebnosti', 'torre-alpine' ) . '</a>'
+								);
+							?></span>
+						</label>
+					</div>
 					<button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
 						<?php esc_html_e( 'Pošlji povpraševanje', 'torre-alpine' ); ?>
 						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>

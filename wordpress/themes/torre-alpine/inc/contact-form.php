@@ -49,9 +49,13 @@ function torre_handle_contact() {
 	$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 	$phone   = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
 	$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+	$consent = ! empty( $_POST['consent'] );
 
 	if ( '' === $name || ! is_email( $email ) || '' === $message ) {
 		torre_contact_respond( false, __( 'Preverite polja in poskusite znova.', 'torre-alpine' ) );
+	}
+	if ( ! $consent ) {
+		torre_contact_respond( false, __( 'Za pošiljanje morate potrditi soglasje s politiko zasebnosti.', 'torre-alpine' ) );
 	}
 
 	$to      = torre_opt( 'email', get_option( 'admin_email' ) );

@@ -26,10 +26,10 @@ $features = array(
 );
 
 $stats = array(
-	array( 'num' => torre_opt( 'stat1_num', '15' ), 'label' => torre_opt( 'stat1_label', 'Let izkušenj ekipe' ) ),
-	array( 'num' => torre_opt( 'stat2_num', '500' ), 'label' => torre_opt( 'stat2_label', 'Zaključenih projektov' ) ),
-	array( 'num' => torre_opt( 'stat3_num', '100' ), 'label' => torre_opt( 'stat3_label', 'Varnost (%)' ) ),
-	array( 'num' => torre_opt( 'stat4_num', '24' ), 'label' => torre_opt( 'stat4_label', 'Urni odzivni čas' ) ),
+	array( 'num' => torre_opt( 'stat1_num', '15' ), 'label' => torre_opt( 'stat1_label', 'Let izkušenj ekipe' ), 'suffix' => '+' ),
+	array( 'num' => torre_opt( 'stat2_num', '100' ), 'label' => torre_opt( 'stat2_label', 'Zaključenih projektov' ), 'suffix' => '+' ),
+	array( 'num' => torre_opt( 'stat3_num', '100' ), 'label' => torre_opt( 'stat3_label', 'Varnost' ), 'suffix' => '%' ),
+	array( 'num' => torre_opt( 'stat4_num', '24' ), 'label' => torre_opt( 'stat4_label', 'Urni odzivni čas' ), 'suffix' => 'h' ),
 );
 ?>
 <section class="about" id="o-nas">
@@ -54,7 +54,7 @@ $stats = array(
 			<div class="stats-grid reveal">
 				<?php foreach ( $stats as $s ) : ?>
 					<div class="stat-card">
-						<div class="stat-number" data-target="<?php echo esc_attr( preg_replace( '/[^0-9]/', '', $s['num'] ) ); ?>">0</div>
+						<div class="stat-number" data-target="<?php echo esc_attr( preg_replace( '/[^0-9]/', '', $s['num'] ) ); ?>" data-suffix="<?php echo esc_attr( $s['suffix'] ); ?>">0</div>
 						<div class="stat-label"><?php echo esc_html( $s['label'] ); ?></div>
 					</div>
 				<?php endforeach; ?>

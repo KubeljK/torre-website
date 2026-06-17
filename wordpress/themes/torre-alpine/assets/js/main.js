@@ -94,7 +94,8 @@
 
       function animateCounters() {
         statNumbers.forEach(function(counter) {
-          const target = parseInt(counter.getAttribute('data-target'));
+          const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
+          const suffix = counter.getAttribute('data-suffix') || '';
           const duration = 2000;
           const startTime = performance.now();
 
@@ -105,23 +106,12 @@
             const easeProgress = 1 - Math.pow(1 - progress, 3);
             const current = Math.floor(easeProgress * target);
 
-            // Format the display
-            if (target >= 100) {
-              counter.textContent = current + (target === 100 ? '%' : '+');
-            } else {
-              counter.textContent = current + '+';
-            }
+            counter.textContent = current + suffix;
 
             if (progress < 1) {
               requestAnimationFrame(updateCounter);
             } else {
-              if (target === 100) {
-                counter.textContent = '100%';
-              } else if (target === 24) {
-                counter.textContent = '24h';
-              } else {
-                counter.textContent = target + '+';
-              }
+              counter.textContent = target + suffix;
             }
           }
 

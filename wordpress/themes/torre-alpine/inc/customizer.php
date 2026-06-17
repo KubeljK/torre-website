@@ -75,10 +75,10 @@ function torre_customize_register( $wp_customize ) {
 	$add( 'feature3_text', __( 'Lastnost 3 - besedilo', 'torre-alpine' ), 'torre_about', 'Varnost je na prvem mestu pri vsakem projektu, ne glede na zahtevnost ali lokacijo.', 'textarea' );
 	$add( 'stat1_num', __( 'Statistika 1 - število', 'torre-alpine' ), 'torre_about', '15' );
 	$add( 'stat1_label', __( 'Statistika 1 - oznaka', 'torre-alpine' ), 'torre_about', 'Let izkušenj ekipe' );
-	$add( 'stat2_num', __( 'Statistika 2 - število', 'torre-alpine' ), 'torre_about', '500' );
+	$add( 'stat2_num', __( 'Statistika 2 - število', 'torre-alpine' ), 'torre_about', '100' );
 	$add( 'stat2_label', __( 'Statistika 2 - oznaka', 'torre-alpine' ), 'torre_about', 'Zaključenih projektov' );
 	$add( 'stat3_num', __( 'Statistika 3 - število', 'torre-alpine' ), 'torre_about', '100' );
-	$add( 'stat3_label', __( 'Statistika 3 - oznaka', 'torre-alpine' ), 'torre_about', 'Varnost (%)' );
+	$add( 'stat3_label', __( 'Statistika 3 - oznaka', 'torre-alpine' ), 'torre_about', 'Varnost' );
 	$add( 'stat4_num', __( 'Statistika 4 - število', 'torre-alpine' ), 'torre_about', '24' );
 	$add( 'stat4_label', __( 'Statistika 4 - oznaka', 'torre-alpine' ), 'torre_about', 'Urni odzivni čas' );
 

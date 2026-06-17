@@ -350,22 +350,23 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
-      filter: brightness(0.72) saturate(1.05);
+      filter: brightness(0.85) saturate(1.05);
     }
 
-    /* Dark overlay for text legibility over the video */
+    /* Overlay: lighter so the video shows through, with a soft center scrim
+       and top/bottom darkening to keep the headline + nav readable. */
     .hero-overlay {
       position: absolute;
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(ellipse 85% 60% at 50% 42%, rgba(6, 16, 32, 0.55) 0%, rgba(6, 16, 32, 0) 70%),
+        radial-gradient(ellipse 85% 60% at 50% 44%, rgba(6, 16, 32, 0.42) 0%, rgba(6, 16, 32, 0) 72%),
         linear-gradient(
           180deg,
-          rgba(9, 26, 48, 0.88) 0%,
-          rgba(10, 24, 46, 0.66) 38%,
-          rgba(10, 24, 46, 0.68) 60%,
-          rgba(7, 17, 32, 0.94) 100%
+          rgba(9, 26, 48, 0.62) 0%,
+          rgba(10, 24, 46, 0.38) 40%,
+          rgba(10, 24, 46, 0.40) 60%,
+          rgba(7, 17, 32, 0.72) 100%
         );
     }
 

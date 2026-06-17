@@ -79,8 +79,8 @@ function torre_customize_register( $wp_customize ) {
 	$add( 'stat2_label', __( 'Statistika 2 - oznaka', 'torre-alpine' ), 'torre_about', 'Zaključenih projektov' );
 	$add( 'stat3_num', __( 'Statistika 3 - število', 'torre-alpine' ), 'torre_about', '100' );
 	$add( 'stat3_label', __( 'Statistika 3 - oznaka', 'torre-alpine' ), 'torre_about', 'Varnost' );
-	$add( 'stat4_num', __( 'Statistika 4 - število', 'torre-alpine' ), 'torre_about', '24' );
-	$add( 'stat4_label', __( 'Statistika 4 - oznaka', 'torre-alpine' ), 'torre_about', 'Urni odzivni čas' );
+	$add( 'stat4_num', __( 'Statistika 4 - število', 'torre-alpine' ), 'torre_about', '4' );
+	$add( 'stat4_label', __( 'Statistika 4 - oznaka', 'torre-alpine' ), 'torre_about', 'Področja dela' );
 
 	// ── Contact ──
 	$wp_customize->add_section( 'torre_contact', array( 'title' => __( 'Kontaktni podatki', 'torre-alpine' ), 'panel' => $panel ) );

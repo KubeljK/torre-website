@@ -29,7 +29,7 @@ $stats = array(
 	array( 'num' => torre_opt( 'stat1_num', '15' ), 'label' => torre_opt( 'stat1_label', 'Let izkušenj ekipe' ), 'suffix' => '+' ),
 	array( 'num' => torre_opt( 'stat2_num', '100' ), 'label' => torre_opt( 'stat2_label', 'Zaključenih projektov' ), 'suffix' => '+' ),
 	array( 'num' => torre_opt( 'stat3_num', '100' ), 'label' => torre_opt( 'stat3_label', 'Varnost' ), 'suffix' => '%' ),
-	array( 'num' => torre_opt( 'stat4_num', '24' ), 'label' => torre_opt( 'stat4_label', 'Urni odzivni čas' ), 'suffix' => 'h' ),
+	array( 'num' => torre_opt( 'stat4_num', '4' ), 'label' => torre_opt( 'stat4_label', 'Področja dela' ), 'suffix' => '' ),
 );
 ?>
 <section class="about" id="o-nas">

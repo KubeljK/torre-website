@@ -5,7 +5,7 @@
  * @package torre-alpine
  */
 
-$eyebrow   = torre_opt( 'hero_eyebrow', 'Torre d.o.o. — Specialisti za višinska dela' );
+$eyebrow   = torre_opt( 'hero_eyebrow', 'Torre d.o.o. - Specialisti za višinska dela' );
 $title     = torre_opt( 'hero_title', 'Delo na višini' );
 $subtitle  = torre_opt( 'hero_subtitle', 'Varno. Zanesljivo. Strokovno.' );
 $cta1_text = torre_opt( 'hero_cta1_text', 'Kontakt' );

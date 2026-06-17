@@ -1,6 +1,6 @@
 <?php
 /**
- * Posts index / fallback — lists posts in a card grid.
+ * Posts index / fallback - lists posts in a card grid.
  *
  * @package torre-alpine
  */

@@ -45,7 +45,7 @@ $stats = array(
 					<?php foreach ( $features as $f ) : ?>
 						<div class="about-feature">
 							<div class="about-feature-icon"><?php echo $f['icon']; // phpcs:ignore ?></div>
-							<p><strong><?php echo esc_html( $f['title'] ); ?></strong> &mdash; <?php echo esc_html( $f['text'] ); ?></p>
+							<p><strong><?php echo esc_html( $f['title'] ); ?></strong> - <?php echo esc_html( $f['text'] ); ?></p>
 						</div>
 					<?php endforeach; ?>
 				</div>

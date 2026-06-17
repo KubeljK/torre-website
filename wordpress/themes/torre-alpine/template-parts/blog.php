@@ -1,6 +1,6 @@
 <?php
 /**
- * Blog section — latest 3 posts (native WordPress posts).
+ * Blog section - latest 3 posts (native WordPress posts).
  *
  * @package torre-alpine
  */

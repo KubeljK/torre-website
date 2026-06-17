@@ -1,6 +1,6 @@
 <?php
 /**
- * Projects gallery — pulls from the "Projekt" CPT (+ category taxonomy for the
+ * Projects gallery - pulls from the "Projekt" CPT (+ category taxonomy for the
  * filters), with a faithful fallback to the theme's bundled images.
  *
  * @package torre-alpine
@@ -18,10 +18,10 @@ $terms = get_terms( array( 'taxonomy' => 'projekt_kat', 'hide_empty' => true, 'o
 $gallery_uri = TORRE_URI . '/assets/img/gallery';
 
 $fallback = array(
-	array( 'img' => $gallery_uri . '/1.jpg', 'cat' => 'sanacije', 'caption' => 'Sanacija skalne brežine', 'alt' => 'Sanacija skalne brežine — dostop po vrvi' ),
-	array( 'img' => $gallery_uri . '/2.jpg', 'cat' => 'sanacije', 'caption' => 'Sanacija fasade', 'alt' => 'Sanacija fasade — delo na višini z dostopom po vrvi' ),
+	array( 'img' => $gallery_uri . '/1.jpg', 'cat' => 'sanacije', 'caption' => 'Sanacija skalne brežine', 'alt' => 'Sanacija skalne brežine - dostop po vrvi' ),
+	array( 'img' => $gallery_uri . '/2.jpg', 'cat' => 'sanacije', 'caption' => 'Sanacija fasade', 'alt' => 'Sanacija fasade - delo na višini z dostopom po vrvi' ),
 	array( 'img' => $gallery_uri . '/3.jpg', 'cat' => 'ciscenje', 'caption' => 'Čiščenje steklene fasade', 'alt' => 'Čiščenje steklene fasade poslovne stavbe' ),
-	array( 'img' => $gallery_uri . '/4.jpg', 'cat' => 'ciscenje', 'caption' => 'Čiščenje oken na višini', 'alt' => 'Čiščenje oken na višini — pogled z višine' ),
+	array( 'img' => $gallery_uri . '/4.jpg', 'cat' => 'ciscenje', 'caption' => 'Čiščenje oken na višini', 'alt' => 'Čiščenje oken na višini - pogled z višine' ),
 );
 $img_style = 'width:100%;height:100%;object-fit:cover;';
 ?>

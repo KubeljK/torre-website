@@ -1,6 +1,6 @@
 <?php
 /**
- * Contact section — real form (admin-post handler) + editable contact details.
+ * Contact section - real form (admin-post handler) + editable contact details.
  *
  * @package torre-alpine
  */

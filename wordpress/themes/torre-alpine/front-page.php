@@ -1,6 +1,6 @@
 <?php
 /**
- * Front page — assembles the one-page design from template parts.
+ * Front page - assembles the one-page design from template parts.
  *
  * @package torre-alpine
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Torre Alpine — theme functions
+ * Torre Alpine - theme functions
  *
  * @package torre-alpine
  */
@@ -136,17 +136,17 @@ function torre_page_url( $slug ) {
 }
 
 /**
- * Document title — match the original static page exactly on the front page,
+ * Document title - match the original static page exactly on the front page,
  * and use an em dash separator elsewhere.
  */
 function torre_document_title( $title ) {
 	if ( is_front_page() ) {
-		return 'Torre d.o.o. — Delo na višini';
+		return 'Torre d.o.o. - Delo na višini';
 	}
 	return $title;
 }
 add_filter( 'pre_get_document_title', 'torre_document_title' );
-add_filter( 'document_title_separator', function () { return '—'; } );
+add_filter( 'document_title_separator', function () { return '-'; } );
 
 /**
  * Slovenian short-month date used by the blog cards (e.g. "15. jan. 2025").
@@ -159,3 +159,18 @@ function torre_card_date() {
 	$abbr   = isset( $months[ $month ] ) ? $months[ $month ] : get_the_date( 'M' );
 	return $day . '. ' . $abbr . ' ' . $year;
 }
+
+/**
+ * Favicon / site icons. Defers to the WordPress Site Icon (Customizer →
+ * Site Identity) if one is set; otherwise outputs the bundled theme favicon.
+ */
+function torre_favicon() {
+	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+		return;
+	}
+	$img = TORRE_URI . '/assets/img';
+	echo '<link rel="icon" href="' . esc_url( $img . '/favicon.svg' ) . '" type="image/svg+xml">' . "\n";
+	echo '<link rel="icon" href="' . esc_url( $img . '/favicon-32.png' ) . '" sizes="32x32" type="image/png">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $img . '/apple-touch-icon.png' ) . '">' . "\n";
+}
+add_action( 'wp_head', 'torre_favicon', 5 );

@@ -1,6 +1,6 @@
 <?php
 /**
- * Services section — pulls from the "Storitev" CPT, with a faithful fallback.
+ * Services section - pulls from the "Storitev" CPT, with a faithful fallback.
  *
  * @package torre-alpine
  */

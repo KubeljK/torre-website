@@ -136,17 +136,30 @@ function torre_page_url( $slug ) {
 }
 
 /**
- * Document title - match the original static page exactly on the front page,
- * and use an em dash separator elsewhere.
+ * Document title. Built here (via pre_get_document_title) so it uses a plain
+ * hyphen everywhere — WordPress's wptexturize would otherwise turn the " - "
+ * separator into an en dash on inner pages.
  */
 function torre_document_title( $title ) {
 	if ( is_front_page() ) {
 		return 'Torre d.o.o. - Delo na višini';
 	}
-	return $title;
+	$name = get_bloginfo( 'name', 'display' );
+	$head = '';
+	if ( is_home() ) {
+		$head = get_option( 'page_for_posts' ) ? get_the_title( get_option( 'page_for_posts' ) ) : __( 'Novice', 'torre-alpine' );
+	} elseif ( is_singular() ) {
+		$head = single_post_title( '', false );
+	} elseif ( is_archive() ) {
+		$head = wp_strip_all_tags( get_the_archive_title() );
+	} elseif ( is_search() ) {
+		$head = sprintf( __( 'Rezultati iskanja: %s', 'torre-alpine' ), get_search_query() );
+	} elseif ( is_404() ) {
+		$head = __( 'Strani ni mogoče najti', 'torre-alpine' );
+	}
+	return $head ? $head . ' - ' . $name : $name;
 }
 add_filter( 'pre_get_document_title', 'torre_document_title' );
-add_filter( 'document_title_separator', function () { return '-'; } );
 
 /**
  * Slovenian short-month date used by the blog cards (e.g. "15. jan. 2025").

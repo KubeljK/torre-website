@@ -165,28 +165,54 @@
         });
       });
 
-      // ─── Contact Form Handler ────────────────────
-      window.handleSubmit = function(e) {
-        e.preventDefault();
-        const form = document.getElementById('contactForm');
-        const btn = form.querySelector('button[type="submit"]');
-        const originalHTML = btn.innerHTML;
+      // ─── Contact Form (AJAX — no page reload) ────
+      var contactForm = document.getElementById('contactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var btn = contactForm.querySelector('button[type="submit"]');
+          var original = btn ? btn.innerHTML : '';
+          if (btn) { btn.disabled = true; btn.innerHTML = 'Pošiljanje…'; }
 
-        btn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;">Poslano <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>';
-        btn.style.background = '#2FA895';
-        btn.style.borderColor = '#2FA895';
-        btn.disabled = true;
+          var data = new FormData(contactForm);
+          data.append('ajax', '1');
 
-        setTimeout(function() {
-          btn.innerHTML = originalHTML;
-          btn.style.background = '';
-          btn.style.borderColor = '';
-          btn.disabled = false;
-          form.reset();
-        }, 3000);
+          // NB: use getAttribute — the hidden field name="action" clobbers form.action
+          fetch(contactForm.getAttribute('action'), {
+            method: 'POST',
+            body: data,
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+          })
+            .then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+            .then(function (res) {
+              var ok = !!(res && res.success);
+              var msg = (res && res.data && res.data.message) ? res.data.message : '';
+              showContactNotice(ok, msg);
+              if (ok) { contactForm.reset(); }
+            })
+            .catch(function () { showContactNotice(false, ''); })
+            .then(function () { if (btn) { btn.disabled = false; btn.innerHTML = original; } });
+        });
+      }
 
-        return false;
-      };
+      function showContactNotice(ok, msg) {
+        var card = document.querySelector('.contact-form-card');
+        if (!card) return;
+        var note = card.querySelector('.contact-notice');
+        if (!note) {
+          note = document.createElement('p');
+          note.className = 'contact-notice';
+          card.insertBefore(note, card.firstChild);
+        }
+        note.textContent = msg || (ok
+          ? 'Hvala! Vaše sporočilo je bilo poslano. Odgovorili vam bomo v najkrajšem možnem času.'
+          : 'Pri pošiljanju je prišlo do napake. Preverite polja in poskusite znova.');
+        note.style.cssText = ok
+          ? 'background:rgba(64,201,176,0.15);border:1px solid var(--accent);color:#0F2440;padding:14px 18px;border-radius:var(--radius);margin-bottom:20px;'
+          : 'background:rgba(237,60,13,0.1);border:1px solid #ed3c0d;color:#ed3c0d;padding:14px 18px;border-radius:var(--radius);margin-bottom:20px;';
+        note.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
 
       // ─── Hero video pause/play toggle ────────────
       const heroVideo = document.querySelector('.hero-video');

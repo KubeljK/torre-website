@@ -17,3 +17,4 @@ node_modules/
 # WordPress runtime data lives in a Docker volume, not in the repo.
 # Only the theme source (wordpress/themes/torre-alpine) is tracked.
 wordpress/themes/torre-alpine/_seed/
+wordpress/deploy/
